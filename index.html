@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Glow — 2026 크리스마스 원페이지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fullscreen Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Fairy Light Garland at Top -->
+  <div class="fairy-garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="주 메뉴">
+      <a href="#hero" class="brand">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span>Winter Glow</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#countdown">카운트다운</a></li>
+        <li><a href="#advent">어드벤트 캘린더</a></li>
+        <li><a href="#tree-studio">트리 꾸미기</a></li>
+        <li><a href="#music-box">오르골</a></li>
+        <li><a href="#wishes">소원 방명록</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          id="toggle-snow"
+          class="pill-btn active"
+          type="button"
+          aria-pressed="true"
+          title="눈 내리기 켜기/끄기"
+        >
+          ❄ <span class="btn-label">눈 내림</span>
+        </button>
+        <button
+          id="toggle-music-quick"
+          class="pill-btn"
+          type="button"
+          aria-pressed="false"
+          title="캐롤 오르골 재생/정지"
+        >
+          ♪ <span class="btn-label">캐롤</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">DECEMBER 25 · WINTER SOLSTICE EDITION</p>
+          <h1>
+            가장 따뜻하게 빛나는<br />
+            <em>당신의 크리스마스</em>
+          </h1>
+          <p class="hero-desc">
+            하얀 눈이 내리는 고요한 겨울밤, 반짝이는 트리를 직접 꾸미고
+            어드벤트 카드 속 작은 설렘과 소중한 소원을 남겨보세요.
+          </p>
+          <div class="hero-cta">
+            <a href="#tree-studio" class="btn btn-primary">나만의 트리 꾸미기</a>
+            <a href="#wishes" class="btn btn-ghost">소원 카드 남기기</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong id="hero-ornament-count">0</strong>
+              <span>걸린 오너먼트</span>
+            </div>
+            <div>
+              <strong id="hero-advent-count">0 / 12</strong>
+              <span>열어본 선물</span>
+            </div>
+            <div>
+              <strong id="hero-wish-count">0</strong>
+              <span>모인 소원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="ornament-medallion">
+            <div class="medallion-glow"></div>
+            <svg viewBox="0 0 320 360" class="wreath-svg">
+              <defs>
+                <radialGradient id="goldGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fff0c2" />
+                  <stop offset="55%" stop-color="#dfb76c" />
+                  <stop offset="100%" stop-color="#8b6220" />
+                </radialGradient>
+                <radialGradient id="redGrad" cx="32%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ff8a92" />
+                  <stop offset="50%" stop-color="#c42735" />
+                  <stop offset="100%" stop-color="#5e0d16" />
+                </radialGradient>
+                <linearGradient id="pineGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2c6b4f" />
+                  <stop offset="100%" stop-color="#0f3425" />
+                </linearGradient>
+              </defs>
+              <!-- Hanging ribbon -->
+              <line x1="160" y1="0" x2="160" y2="48" stroke="#dfb76c" stroke-width="3" />
+              <circle cx="160" cy="54" r="10" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+              <!-- Wreath ring -->
+              <circle cx="160" cy="195" r="112" fill="none" stroke="url(#pineGrad)" stroke-width="36" stroke-dasharray="14 6" />
+              <circle cx="160" cy="195" r="108" fill="none" stroke="#1b4d37" stroke-width="24" />
+              <circle cx="160" cy="195" r="118" fill="none" stroke="#dfb76c" stroke-width="1.5" stroke-dasharray="4 10" opacity="0.7" />
+              <!-- Center bauble -->
+              <circle cx="160" cy="195" r="56" fill="url(#redGrad)" />
+              <ellipse cx="142" cy="173" rx="14" ry="20" fill="rgba(255,255,255,0.22)" transform="rotate(-24 142 173)" />
+              <rect x="148" y="131" width="24" height="12" rx="3" fill="url(#goldGrad)" />
+              <!-- Berries & stars -->
+              <circle cx="88" cy="116" r="8" fill="url(#redGrad)" />
+              <circle cx="234" cy="120" r="7" fill="url(#goldGrad)" />
+              <circle cx="72" cy="240" r="7" fill="url(#goldGrad)" />
+              <circle cx="248" cy="242" r="8" fill="url(#redGrad)" />
+              <circle cx="160" cy="306" r="9" fill="url(#goldGrad)" />
+              <!-- Bow -->
+              <path d="M160 88 C130 62, 102 82, 128 104 Z" fill="#c42735" />
+              <path d="M160 88 C190 62, 218 82, 192 104 Z" fill="#b11f2c" />
+              <circle cx="160" cy="90" r="9" fill="url(#goldGrad)" />
+              <!-- Text inside bauble -->
+              <text x="160" y="191" text-anchor="middle" fill="#fff5df" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700">Merry</text>
+              <text x="160" y="216" text-anchor="middle" fill="#f1d693" font-family="Cormorant Garamond, serif" font-size="20" font-style="italic">Christmas</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">COUNTDOWN TO CHRISTMAS</p>
+          <h2>크리스마스까지 남은 시간</h2>
+          <p id="countdown-subtitle" class="section-sub">
+            2026년 12월 25일 자정을 향해 시간이 흐르고 있어요.
+          </p>
+        </div>
+
+        <div class="countdown-card reveal">
+          <div class="countdown-grid" role="timer" aria-live="polite">
+            <div class="time-box">
+              <span class="time-num" id="cd-days">00</span>
+              <span class="time-label">DAYS</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-box">
+              <span class="time-num" id="cd-hours">00</span>
+              <span class="time-label">HOURS</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-box">
+              <span class="time-num" id="cd-minutes">00</span>
+              <span class="time-label">MINUTES</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-box">
+              <span class="time-num" id="cd-seconds">00</span>
+              <span class="time-label">SECONDS</span>
+            </div>
+          </div>
+
+          <div class="season-progress">
+            <div class="progress-meta">
+              <span>겨울 시즌 진행률</span>
+              <span id="season-percent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="season-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advent Calendar Section -->
+    <section id="advent" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">12 DAYS OF WARMTH</p>
+          <h2>어드벤트 선물 캘린더</h2>
+          <p class="section-sub">
+            하루에 하나씩, 혹은 지금 바로 카드를 눌러 오늘의 작은 크리스마스 메시지를 열어보세요.
+          </p>
+        </div>
+
+        <div class="advent-toolbar reveal">
+          <span class="advent-status" id="advent-status">열어본 카드: 0 / 12</span>
+          <button type="button" class="btn btn-small btn-ghost" id="reset-advent">
+            모두 다시 닫기
+          </button>
+        </div>
+
+        <div class="advent-grid reveal" id="advent-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Tree Studio -->
+    <section id="tree-studio" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">INTERACTIVE TREE STUDIO</p>
+          <h2>나만의 크리스마스 트리 꾸미기</h2>
+          <p class="section-sub">
+            원하는 오너먼트를 고른 뒤 트리 위를 클릭해 장식을 걸어보세요. 전구 모드도 바꿀 수 있어요.
+          </p>
+        </div>
+
+        <div class="tree-layout reveal">
+          <div class="tree-stage">
+            <svg
+              id="christmas-tree"
+              viewBox="0 0 400 480"
+              class="tree-svg"
+              role="img"
+              aria-label="클릭해서 오너먼트를 달 수 있는 크리스마스 트리"
+            >
+              <defs>
+                <radialGradient id="treeGlow" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="rgba(241, 214, 147, 0.25)" />
+                  <stop offset="100%" stop-color="rgba(241, 214, 147, 0)" />
+                </radialGradient>
+                <linearGradient id="foliage1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2c6f4e" />
+                  <stop offset="100%" stop-color="#143c2b" />
+                </linearGradient>
+                <linearGradient id="foliage2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#255d42" />
+                  <stop offset="100%" stop-color="#0f3122" />
+                </linearGradient>
+                <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#4e2e1e" />
+                  <stop offset="50%" stop-color="#6e432b" />
+                  <stop offset="100%" stop-color="#3c2214" />
+                </linearGradient>
+              </defs>
+
+              <!-- Ambient Glow -->
+              <circle cx="200" cy="240" r="190" fill="url(#treeGlow)" />
+              <!-- Ground Snow -->
+              <ellipse cx="200" cy="442" rx="145" ry="18" fill="rgba(247, 241, 227, 0.14)" />
+              <!-- Trunk -->
+              <rect x="178" y="378" width="44" height="60" rx="6" fill="url(#trunkGrad)" />
+
+              <!-- Tree Layers (clickable area) -->
+              <g id="tree-canopy" class="tree-canopy">
+                <polygon points="200,190 62,388 338,388" fill="url(#foliage2)" />
+                <polygon points="200,132 88,312 312,312" fill="url(#foliage1)" />
+                <polygon points="200,82 118,228 282,228" fill="url(#foliage2)" />
+                <polygon points="200,48 148,150 252,150" fill="url(#foliage1)" />
+              </g>
+
+              <!-- Gold Garland Ribbons -->
+              <path
+                d="M150 138 Q200 164 252 138"
+                fill="none"
+                stroke="rgba(241, 214, 147, 0.55)"
+                stroke-width="2.5"
+                stroke-dasharray="5 4"
+              />
+              <path
+                d="M120 218 Q200 254 282 218"
+                fill="none"
+                stroke="rgba(241, 214, 147, 0.55)"
+                stroke-width="2.5"
+                stroke-dasharray="5 4"
+              />
+              <path
+                d="M90 306 Q200 354 312 306"
+                fill="none"
+                stroke="rgba(241, 214, 147, 0.55)"
+                stroke-width="2.5"
+                stroke-dasharray="5 4"
+              />
+
+              <!-- Fairy Lights Group -->
+              <g id="tree-lights" class="tree-lights mode-warm">
+                <circle cx="182" cy="112" r="4.5" />
+                <circle cx="222" cy="124" r="4.5" />
+                <circle cx="158" cy="176" r="4.5" />
+                <circle cx="204" cy="184" r="4.5" />
+                <circle cx="246" cy="178" r="4.5" />
+                <circle cx="132" cy="248" r="4.5" />
+                <circle cx="184" cy="264" r="4.5" />
+                <circle cx="236" cy="256" r="4.5" />
+                <circle cx="272" cy="272" r="4.5" />
+                <circle cx="104" cy="342" r="4.5" />
+                <circle cx="156" cy="356" r="4.5" />
+                <circle cx="212" cy="346" r="4.5" />
+                <circle cx="268" cy="354" r="4.5" />
+                <circle cx="304" cy="364" r="4.5" />
+              </g>
+
+              <!-- Top Star -->
+              <g transform="translate(200, 40)">
+                <g id="tree-star" class="tree-star">
+                  <polygon
+                    points="0,-22 6,-7 22,-7 9,3 14,19 0,10 -14,19 -9,3 -22,-7 -6,-7"
+                    fill="#f4d57b"
+                    stroke="#fff5d2"
+                    stroke-width="1.5"
+                  />
+                </g>
+              </g>
+
+              <!-- User Placed Ornaments -->
+              <g id="placed-ornaments"></g>
+            </svg>
+            <p class="tree-hint">트리 초록 잎 위를 클릭하면 선택한 장식이 달립니다. 장식을 다시 클릭하면 제거돼요.</p>
+          </div>
+
+          <aside class="tree-controls">
+            <div class="control-block">
+              <h3>1. 오너먼트 선택</h3>
+              <div class="ornament-picker" id="ornament-picker">
+                <button type="button" class="ornament-btn active" data-type="red-ball">
+                  <span class="swatch swatch-red"></span>
+                  <span>루비 볼</span>
+                </button>
+                <button type="button" class="ornament-btn" data-type="gold-star">
+                  <span class="swatch swatch-gold">★</span>
+                  <span>골드 스타</span>
+                </button>
+                <button type="button" class="ornament-btn" data-type="snow-flake">
+                  <span class="swatch swatch-ice">❄</span>
+                  <span>눈꽃</span>
+                </button>
+                <button type="button" class="ornament-btn" data-type="bell">
+                  <span class="swatch swatch-bell">🔔</span>
+                  <span>황금 종</span>
+                </button>
+                <button type="button" class="ornament-btn" data-type="candy">
+                  <span class="swatch swatch-candy">✦</span>
+                  <span>캔디 케인</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3>2. 전구 분위기</h3>
+              <div class="light-modes" id="light-modes">
+                <button type="button" class="mode-btn active" data-mode="warm">따뜻한 반짝임</button>
+                <button type="button" class="mode-btn" data-mode="party">홀리데이 컬러</button>
+                <button type="button" class="mode-btn" data-mode="calm">고요한 밤</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3>3. 빠른 꾸미기</h3>
+              <div class="tree-action-row">
+                <button type="button" class="btn btn-primary btn-small" id="auto-decorate">
+                  자동으로 예쁘게 꾸미기
+                </button>
+                <button type="button" class="btn btn-ghost btn-small" id="clear-tree">
+                  장식 비우기
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Box Section -->
+    <section id="music-box" class="section">
+      <div class="container">
+        <div class="music-panel reveal">
+          <div class="music-info">
+            <p class="eyebrow">WINTER MUSIC BOX</p>
+            <h2>포근한 캐롤 오르골</h2>
+            <p>
+              별도의 오디오 파일 없이 브라우저에서 직접 연주되는 오르골 멜로디입니다.
+              원하는 곡을 골라 겨울밤 분위기를 더해보세요.
+            </p>
+            <div class="track-list" id="track-list">
+              <button type="button" class="track-btn active" data-track="jingle">
+                <span>01</span> Jingle Bells
+              </button>
+              <button type="button" class="track-btn" data-track="silent">
+                <span>02</span> Silent Night (고요한 밤)
+              </button>
+              <button type="button" class="track-btn" data-track="wish">
+                <span>03</span> We Wish You a Merry Christmas
+              </button>
+            </div>
+          </div>
+
+          <div class="music-player-box">
+            <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-center">✦</div>
+            </div>
+            <div class="player-meta">
+              <strong id="now-playing-title">Jingle Bells</strong>
+              <span id="now-playing-status">재생 준비 완료</span>
+            </div>
+            <div class="player-controls">
+              <button type="button" class="btn btn-primary" id="music-play-btn">
+                ▶ 오르골 켜기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishes Guestbook Section -->
+    <section id="wishes" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">CHRISTMAS WISH BOARD</p>
+          <h2>크리스마스 소원 방명록</h2>
+          <p class="section-sub">
+            올해 이루고 싶은 작은 바람이나 소중한 사람에게 전하고 싶은 한 마디를 남겨보세요.
+          </p>
+        </div>
+
+        <div class="wish-layout reveal">
+          <form id="wish-form" class="wish-form">
+            <div class="form-group">
+              <label for="wish-author">보내는 사람</label>
+              <input
+                id="wish-author"
+                type="text"
+                maxlength="20"
+                placeholder="예: 눈사람, 산타의 친구"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="wish-message">소원 메시지</label>
+              <textarea
+                id="wish-message"
+                rows="3"
+                maxlength="140"
+                placeholder="따뜻하고 행복한 연말 되길 바라요!"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>카드 테마</label>
+              <div class="theme-pills" id="wish-theme-pills">
+                <button type="button" class="theme-pill active" data-theme="crimson">크림슨</button>
+                <button type="button" class="theme-pill" data-theme="pine">에버그린</button>
+                <button type="button" class="theme-pill" data-theme="gold">샴페인 골드</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">소원 카드 걸기 ✦</button>
+          </form>
+
+          <div class="wish-board" id="wish-board" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">✦ Winter Glow 2026</p>
+        <p class="footer-copy">따뜻한 빛과 포근한 눈송이가 함께하는 크리스마스 원페이지</p>
+      </div>
+      <a href="#top" class="btn btn-ghost btn-small">맨 위로 ↑</a>
+    </div>
+  </footer>
+
+  <!-- Advent Modal -->
+  <div id="advent-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-day-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+      <span class="modal-badge" id="modal-badge">DAY 01</span>
+      <h3 id="modal-day-title">오늘의 선물</h3>
+      <p id="modal-day-text"></p>
+      <p class="modal-tip" id="modal-day-tip"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
