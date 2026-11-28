@@ -844,4 +844,37 @@
   }
 
   renderWishes();
+
+  /* -------------------- Santa Claus -------------------- */
+  const santa = document.getElementById("santa");
+  const santaBubble = document.getElementById("santa-bubble");
+  const santaGreetings = [
+    "호호호! 메리 크리스마스!",
+    "올해 착한 일 많이 했니?",
+    "선물 꾸러미 준비 완료!",
+    "소원 카드도 꼭 남겨주렴!",
+    "트리 정말 예쁘구나!",
+    "따뜻한 겨울 보내렴~"
+  ];
+  let santaIndex = 0;
+
+  if (santa && santaBubble) {
+    santa.addEventListener("click", () => {
+      santaIndex = (santaIndex + 1) % santaGreetings.length;
+      santaBubble.textContent = santaGreetings[santaIndex];
+
+      // Restart pop & jump animations
+      santaBubble.style.animation = "none";
+      void santaBubble.offsetWidth;
+      santaBubble.style.animation = "";
+
+      santa.classList.remove("jump");
+      void santa.offsetWidth;
+      santa.classList.add("jump");
+    });
+
+    santa.addEventListener("animationend", (e) => {
+      if (e.animationName === "santa-jump") santa.classList.remove("jump");
+    });
+  }
 })();

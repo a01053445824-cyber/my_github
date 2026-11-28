@@ -377,6 +377,117 @@ h2 {
   filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.45));
 }
 
+/* Santa Claus */
+.hero-visual {
+  position: relative;
+}
+
+.santa-wrap {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2.5rem;
+  width: clamp(120px, 34%, 170px);
+  z-index: 3;
+}
+
+.santa {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: santa-sway 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.santa:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.santa.jump {
+  animation: santa-jump 0.6s ease-out;
+}
+
+.santa-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.45));
+}
+
+.santa-arm {
+  transform-box: view-box;
+  transform-origin: 138px 162px;
+  animation: santa-wave 1.4s ease-in-out infinite;
+}
+
+.santa-bubble {
+  position: absolute;
+  bottom: 100%;
+  right: 30%;
+  margin: 0 0 0.4rem;
+  padding: 0.55rem 0.9rem;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4a1a1f;
+  background: #fff8ec;
+  border-radius: 14px 14px 4px 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  animation: bubble-pop 0.4s ease-out;
+}
+
+@keyframes santa-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes santa-wave {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes santa-jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes bubble-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .santa-wrap {
+    right: 0;
+    bottom: -1.5rem;
+  }
+}
+
 @keyframes float-slow {
   0%,
   100% {

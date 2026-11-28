@@ -106,8 +106,8 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="ornament-medallion">
+        <div class="hero-visual reveal">
+          <div class="ornament-medallion" aria-hidden="true">
             <div class="medallion-glow"></div>
             <svg viewBox="0 0 320 360" class="wreath-svg">
               <defs>
@@ -151,6 +151,57 @@
               <text x="160" y="191" text-anchor="middle" fill="#fff5df" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700">Merry</text>
               <text x="160" y="216" text-anchor="middle" fill="#f1d693" font-family="Cormorant Garamond, serif" font-size="20" font-style="italic">Christmas</text>
             </svg>
+          </div>
+
+          <!-- Santa Claus -->
+          <div class="santa-wrap">
+            <p class="santa-bubble" id="santa-bubble" aria-live="polite">호호호! 메리 크리스마스!</p>
+            <button class="santa" id="santa" type="button" aria-label="산타 할아버지에게 인사하기">
+              <svg viewBox="0 0 200 264" class="santa-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="santaRed" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e0404d" />
+                    <stop offset="100%" stop-color="#9c1a26" />
+                  </linearGradient>
+                </defs>
+                <!-- Boots -->
+                <ellipse cx="74" cy="252" rx="22" ry="10" fill="#2a1a14" />
+                <ellipse cx="126" cy="252" rx="22" ry="10" fill="#2a1a14" />
+                <!-- Body -->
+                <path d="M58 160 Q100 134 142 160 L152 232 Q100 248 48 232 Z" fill="url(#santaRed)" />
+                <rect x="94" y="152" width="12" height="82" fill="#fff5ea" />
+                <path d="M47 228 Q100 246 153 228 L154 242 Q100 258 46 242 Z" fill="#fff5ea" />
+                <!-- Belt -->
+                <rect x="52" y="196" width="96" height="14" fill="#2a1a14" />
+                <rect x="88" y="193" width="24" height="20" rx="3" fill="none" stroke="#e7c67e" stroke-width="4" />
+                <!-- Resting arm -->
+                <path d="M64 162 Q42 174 40 204" stroke="#b8222f" stroke-width="20" stroke-linecap="round" fill="none" />
+                <circle cx="40" cy="210" r="11" fill="#1f5a40" />
+                <!-- Waving arm -->
+                <g class="santa-arm">
+                  <path d="M136 162 Q160 142 166 114" stroke="#c42735" stroke-width="20" stroke-linecap="round" fill="none" />
+                  <circle cx="168" cy="104" r="11" fill="#1f5a40" />
+                </g>
+                <!-- Face -->
+                <circle cx="100" cy="112" r="30" fill="#f6c9a8" />
+                <circle cx="80" cy="117" r="6" fill="rgba(232, 110, 110, 0.45)" />
+                <circle cx="120" cy="117" r="6" fill="rgba(232, 110, 110, 0.45)" />
+                <path d="M84 105 Q89 100 94 105" stroke="#3a2418" stroke-width="3" stroke-linecap="round" fill="none" />
+                <path d="M106 105 Q111 100 116 105" stroke="#3a2418" stroke-width="3" stroke-linecap="round" fill="none" />
+                <path d="M82 97 Q89 92 96 96" stroke="#fffaf2" stroke-width="4" stroke-linecap="round" fill="none" />
+                <path d="M104 96 Q111 92 118 97" stroke="#fffaf2" stroke-width="4" stroke-linecap="round" fill="none" />
+                <!-- Beard -->
+                <path d="M68 112 Q64 162 100 174 Q136 162 132 112 Q120 130 100 130 Q80 130 68 112 Z" fill="#fffaf2" />
+                <ellipse cx="100" cy="134" rx="5" ry="4" fill="#8c2a2a" />
+                <ellipse cx="89" cy="126" rx="12" ry="6" fill="#ffffff" />
+                <ellipse cx="111" cy="126" rx="12" ry="6" fill="#ffffff" />
+                <circle cx="100" cy="117" r="6" fill="#e99a86" />
+                <!-- Hat -->
+                <path d="M70 84 Q78 42 110 34 Q140 30 152 60 Q138 52 128 56 Q132 70 130 84 Z" fill="url(#santaRed)" />
+                <rect x="66" y="78" width="68" height="16" rx="8" fill="#fffaf2" />
+                <circle cx="154" cy="64" r="10" fill="#fffaf2" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
